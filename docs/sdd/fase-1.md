@@ -1,6 +1,6 @@
 # SDD — Fundação local e CI (Fase 1)
 
-**Estado:** aprovado pelo solicitante em 10/11/2026 para avançar ao PR; não aprova produção nem Azure. **Escopo:** `feature/fundacao-infraestrutura-fase-1`, sem provisionamento ou publicação Azure. Referências: [`PRD`](../prd/PRD.md), [`TDD`](../tdd/tdd.md), [`OpenSpec`](../../openspec/changes/fundacao-infraestrutura-fase-1/), [evidência local](../evidence/fase-1-local.md), [pendências](../decisions/fase-1.md).
+**Estado:** aprovado pelo solicitante em 10/11/2026 para avançar ao PR; não aprova produção nem Azure. **Escopo:** `feature/fundacao-infraestrutura-fase-1`, sem provisionamento ou publicação Azure. Referências: [`PRD`](../prd/PRD.md), [`TDD`](../tdd/tdd.md), [`OpenSpec`](../../openspec/changes/archive/2026-12-12-fundacao-infraestrutura-fase-1/), [evidência local](../evidence/fase-1-local.md), [pendências](../decisions/fase-1.md).
 
 ## Problema, fronteiras e rastreabilidade
 
