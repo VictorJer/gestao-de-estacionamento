@@ -27,6 +27,7 @@ services:
       ASPNETCORE_Kestrel__Certificates__Default__KeyPath: /certs/dev.key
       ConnectionStrings__DefaultConnection: Server=sql;Database=Estacionamento_Fase1_Container;User Id=sa;Password=${ESTACIONAMENTO_SQL_PASSWORD};Encrypt=True;TrustServerCertificate=True
       Security__AllowedOrigin: https://localhost:8444
+      Security__EnableHttpLocalDev: "${ESTACIONAMENTO_ENABLE_HTTP_LOCAL_DEV:-false}"
       Security__KnownProxy: 172.30.96.10
       Security__KeyRingDirectory: /app/keys
       Logging__LogLevel__Microsoft__EntityFrameworkCore: Warning
