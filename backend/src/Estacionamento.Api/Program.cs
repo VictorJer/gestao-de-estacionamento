@@ -15,6 +15,16 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
     ?? throw new InvalidOperationException("Configure ConnectionStrings:DefaultConnection antes de iniciar a API.");
 var sessionLifetime = builder.Configuration.GetValue<int?>("Session:LifetimeSeconds") ?? 8 * 60 * 60;
 if (sessionLifetime < 1) throw new InvalidOperationException("Session:LifetimeSeconds deve ser positivo.");
+const string localHttpOrigin = "http://localhost:4200";
+var enableHttpLocalDev = builder.Configuration.GetValue<bool>("Security:EnableHttpLocalDev");
+if (enableHttpLocalDev && !builder.Environment.IsDevelopment())
+{
+    throw new InvalidOperationException("Security:EnableHttpLocalDev só pode ser ativada em Development.");
+}
+var sessionCookieName = enableHttpLocalDev ? "Estacionamento.Session.LocalHttp" : "Estacionamento.Session";
+var antiforgeryCookieName = enableHttpLocalDev ? "Estacionamento.Antiforgery.LocalHttp" : "Estacionamento.Antiforgery";
+var cookieSecurePolicy = enableHttpLocalDev ? CookieSecurePolicy.None : CookieSecurePolicy.Always;
+
 var allowedOrigin = builder.Configuration["Security:AllowedOrigin"]
     ?? throw new InvalidOperationException("Configure Security:AllowedOrigin para a origem HTTPS da SPA.");
 if (!Uri.TryCreate(allowedOrigin, UriKind.Absolute, out var allowedOriginUri)
@@ -32,10 +42,10 @@ builder.Services.AddScoped<EmployeeCredentials>();
 builder.Services.AddAuthentication(IdentityConstants.ApplicationScheme)
     .AddIdentityCookies(options => options.ApplicationCookie!.Configure(cookie =>
     {
-        cookie.Cookie.Name = "Estacionamento.Session";
+        cookie.Cookie.Name = sessionCookieName;
         cookie.Cookie.Path = "/api";
         cookie.Cookie.HttpOnly = true;
-        cookie.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+        cookie.Cookie.SecurePolicy = cookieSecurePolicy;
         cookie.Cookie.SameSite = SameSiteMode.Lax;
         cookie.ExpireTimeSpan = TimeSpan.FromSeconds(sessionLifetime);
         cookie.SlidingExpiration = false;
@@ -68,9 +78,9 @@ builder.Services.AddAuthorizationBuilder()
 builder.Services.AddAntiforgery(options =>
 {
     options.HeaderName = "X-CSRF-TOKEN";
-    options.Cookie.Name = "Estacionamento.Antiforgery";
+    options.Cookie.Name = antiforgeryCookieName;
     options.Cookie.Path = "/api";
-    options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+    options.Cookie.SecurePolicy = cookieSecurePolicy;
     options.Cookie.HttpOnly = true;
     options.Cookie.SameSite = SameSiteMode.Lax;
 });
@@ -135,7 +145,10 @@ app.Use(async (context, next) =>
         && !HttpMethods.IsOptions(context.Request.Method))
     {
         // Clientes sem Origin não têm exceção implícita: ações de navegador exigem origem e token.
-        if (!string.Equals(context.Request.Headers.Origin.ToString(), allowedOrigin, StringComparison.Ordinal)
+        var requestOrigin = context.Request.Headers.Origin.ToString();
+        var originAllowed = string.Equals(requestOrigin, allowedOrigin, StringComparison.Ordinal)
+            || (enableHttpLocalDev && string.Equals(requestOrigin, localHttpOrigin, StringComparison.Ordinal));
+        if (!originAllowed
             || !context.Request.IsHttps)
         {
             context.Response.StatusCode = StatusCodes.Status403Forbidden;
