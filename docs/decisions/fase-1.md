@@ -1,6 +1,6 @@
 # Decisões e pendências — Fase 1
 
-**Referências:** `docs/prd/PRD.md`, `docs/tdd/tdd.md` (aprovado em 10/11/2026), `openspec/changes/fundacao-infraestrutura-fase-1/`.
+**Referências:** `docs/prd/PRD.md`, `docs/tdd/tdd.md` (aprovado em 10/11/2026), `openspec/changes/archive/2026-12-12-fundacao-infraestrutura-fase-1/`.
 
 Esta fase usa desenvolvimento e testes locais/CI com dados sintéticos; **não provisiona nem publica recursos na Azure**. Os itens abaixo não impedem executar testes locais, mas não podem ser apresentados como decisões aprovadas de implantação.
 

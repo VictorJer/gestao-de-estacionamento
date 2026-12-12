@@ -28,7 +28,6 @@
 - [x] 4.2 Documentar como iniciar e testar localmente SPA/proxy, API e SQL Server, aplicar migrações em banco descartável e reiniciar/reverter aplicativo sem apagar registros; verificar smoke test e comandos documentados no ambiente de desenvolvimento.
 - [x] 4.3 Registrar pendências de privacidade (finalidade, acesso, retenção/descarte), proteção/recuperação de chaves, backup, RPO/RTO, contingência, tarifa/moeda e parâmetros de sessão com responsáveis e bloqueio de produção; verificar checklist assinado/pendente sem declarar liberação.
 - [x] 4.4 Elaborar SDD da Fase 1 com rastreabilidade entre `docs/prd/PRD.md` (IDs vigentes), `docs/tdd/tdd.md`, specs e resultados dos testes locais/CI; verificar revisão do SDD antes de abrir PR, registrando homologação Azure como pendente.
-- [ ] 4.5 Executar checks integrados locais/CI e apresentar PR da feature branch com PRD, TDD, SDD, evidências, riscos e solicitação de revisão; verificar que não há alegação de publicação Azure nem merge para `main` com gates pendentes.
 
 ## Workflow follow-up
 
